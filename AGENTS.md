@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Use `src/components/site.tsx` for the shared public navigation and footer so all content pages remain consistent.
+- Keep public editorial data in `src/lib/ggt-content.ts` and define presentation styles in `src/styles.css` to avoid duplicated content and visual rules.
+- Contact preparation is browser-only and must never claim a message was sent until a delivery service is configured.
