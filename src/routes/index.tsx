@@ -26,7 +26,7 @@ const slides = [
       <>
         GGT Transformação
         <br />
-        Empresarial<span className="brand-dot">.</span>
+        Empresarial
       </>
     ),
     text: "Conectamos estratégia, tecnologia e pessoas para transformar desafios em um novo futuro para o seu negócio",
@@ -40,7 +40,7 @@ const slides = [
       <>
         Novas possibilidades.
         <br />
-        Impacto de verdade<span className="brand-dot">.</span>
+        Impacto de verdade
       </>
     ),
     text: "Uma transformação digital que começa no seu negócio e abre caminhos para o que vem a seguir",
@@ -54,7 +54,7 @@ const slides = [
       <>
         Conexões que
         <br />
-        transformam<span className="brand-dot">.</span>
+        transformam
       </>
     ),
     text: "Juntos, construímos uma visão clara e desenvolvemos as capacidades para colocá-la em movimento",
