@@ -17,7 +17,7 @@ function About() {
         <PageHeading
           label="QUEM SOMOS"
           title="Conexões que transformam."
-          text="Somos a GGT Transformação Empresarial. Nossa visão é aproximar estratégia e execução para abrir novas possibilidades de crescimento."
+          text="Somos a GGT Transformação Empresarial. Nossa visão é aproximar estratégia e execução para abrir novas possibilidades de crescimento"
         />
         <section className="page-body">
           <div className="site-container company-layout">
@@ -32,19 +32,17 @@ function About() {
             <div>
               <div className="section-kicker">NOSSO PROPÓSITO</div>
               <h2 className="section-heading">
-                Um olhar próximo.
+                Um olhar próximo
                 <br />
-                Uma visão de futuro.
+                Uma visão de futuro
               </h2>
               <p className="body-copy">
-                Acreditamos na força de uma transformação construída com as pessoas. Entender o
-                contexto, escutar os desafios e conectar diferentes perspectivas é o nosso ponto de
-                partida.
+                Acreditamos na força de uma transformação construída com as pessoas. Entender o contexto, escutar os
+                desafios e conectar diferentes perspectivas é o nosso ponto de partida
               </p>
               <p className="body-copy">
-                Da estratégia à evolução dos processos, da tecnologia ao desenvolvimento de
-                lideranças: nossa abordagem coloca o negócio no centro e a colaboração em cada
-                etapa.
+                Da estratégia à evolução dos processos, da tecnologia ao desenvolvimento de lideranças: nossa abordagem
+                coloca o negócio no centro e a colaboração em cada etapa
               </p>
             </div>
           </div>

@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "Estratégia que transforma",
-      "GGT Transformação Empresarial. Conectamos estratégia, tecnologia e pessoas para construir o próximo capítulo da sua empresa.",
+      "GGT Transformação Empresarial. Conectamos estratégia, tecnologia e pessoas para construir o próximo capítulo da sua empresa",
     ),
   component: Index,
 });
@@ -29,7 +29,7 @@ const slides = [
         Empresarial<span className="brand-dot">.</span>
       </>
     ),
-    text: "Conectamos estratégia, tecnologia e pessoas para transformar desafios em um novo futuro para o seu negócio.",
+    text: "Conectamos estratégia, tecnologia e pessoas para transformar desafios em um novo futuro para o seu negócio",
     cta: "Conheça nossas soluções",
     path: "/solucoes" as const,
   },
@@ -43,7 +43,7 @@ const slides = [
         Impacto de verdade<span className="brand-dot">.</span>
       </>
     ),
-    text: "Uma transformação digital que começa no seu negócio e abre caminhos para o que vem a seguir.",
+    text: "Uma transformação digital que começa no seu negócio e abre caminhos para o que vem a seguir",
     cta: "Explore nossas soluções",
     path: "/solucoes" as const,
   },
@@ -57,7 +57,7 @@ const slides = [
         transformam<span className="brand-dot">.</span>
       </>
     ),
-    text: "Juntos, construímos uma visão clara e desenvolvemos as capacidades para colocá-la em movimento.",
+    text: "Juntos, construímos uma visão clara e desenvolvemos as capacidades para colocá-la em movimento",
     cta: "Conheça a GGT",
     path: "/quem-somos" as const,
   },
@@ -113,16 +113,15 @@ function Index() {
             <div>
               <div className="section-kicker">O PRÓXIMO CAPÍTULO COMEÇA AGORA</div>
               <h2 className="section-heading">
-                Transformar empresas.
+                Transformar empresas
                 <br />
-                Ampliar possibilidades.
+                Ampliar possibilidades
               </h2>
             </div>
             <div>
               <p className="intro-description">
-                Acreditamos que a transformação acontece quando visão e ação se encontram. Na GGT,
-                unimos conhecimento, proximidade e uma perspectiva integrada para apoiar empresas em
-                seus desafios mais importantes.
+                Acreditamos que a transformação acontece quando visão e ação se encontram. Na GGT, unimos conhecimento,
+                proximidade e uma perspectiva integrada para apoiar empresas em seus desafios mais importantes
               </p>
               <Button variant="editorial" className="text-action" asChild>
                 <Link to="/quem-somos">
@@ -153,7 +152,7 @@ function Index() {
             <div className="section-top">
               <div>
                 <div className="section-kicker">PERSPECTIVAS GGT</div>
-                <h2 className="section-heading">Ideias para ir além.</h2>
+                <h2 className="section-heading">Ideias para ir além</h2>
               </div>
               <Button variant="editorial" className="text-action" asChild>
                 <Link to="/perspectivas">

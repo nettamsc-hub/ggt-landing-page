@@ -87,7 +87,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 GGT Transformação Empresarial. Todos os direitos reservados.</span>
+          <span>© 2026 GGT Transformação Empresarial. Todos os direitos reservados</span>
           <span>Estratégia. Pessoas. Transformação.</span>
         </div>
       </div>
@@ -113,15 +113,7 @@ export function ContactBand() {
   );
 }
 
-export function PageHeading({
-  label,
-  title,
-  text,
-}: {
-  label: string;
-  title: string;
-  text: string;
-}) {
+export function PageHeading({ label, title, text }: { label: string; title: string; text: string }) {
   return (
     <section className="page-heading">
       <div className="site-container">
