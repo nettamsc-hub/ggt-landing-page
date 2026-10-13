@@ -18,7 +18,7 @@ const slides = [
   { image: architecture, label: "NOVAS PERSPECTIVAS. NOVOS CAMINHOS.", title: <>GGT Transformação<br />Empresarial<span className="brand-dot">.</span></>, text: "Conectamos estratégia, tecnologia e pessoas para transformar desafios em um novo futuro para o seu negócio.", cta: "Conheça nossas soluções", path: "/solucoes" as const },
   { image: innovation, label: "INOVAÇÃO COM PROPÓSITO", title: <>Novas possibilidades.<br />Impacto de verdade<span className="brand-dot">.</span></>, text: "Uma transformação digital que começa no seu negócio e abre caminhos para o que vem a seguir.", cta: "Explore nossas soluções", path: "/solucoes" as const },
   { image: team, label: "PESSOAS QUE MOVEM O FUTURO", title: <>Conexões que<br />transformam<span className="brand-dot">.</span></>, text: "Juntos, construímos uma visão clara e desenvolvemos as capacidades para colocá-la em movimento.", cta: "Conheça a GGT", path: "/quem-somos" as const },
-];
+] as const;
 
 function Index() {
   const [active, setActive] = useState(0);
