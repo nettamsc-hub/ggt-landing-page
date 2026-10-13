@@ -6,9 +6,7 @@ import { Button } from "@/components/ui/button";
 export function Brand() {
   return (
     <Link to="/" className="brand" aria-label="GGT Transformação Empresarial — início">
-      <span className="brand-word">
-        GGT<span className="brand-dot">.</span>
-      </span>
+      <span className="brand-word">GGT</span>
       <span className="brand-caption">
         Transformação
         <br />
