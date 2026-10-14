@@ -38,9 +38,9 @@ function About() {
               </h2>
               <p className="body-copy">
                 Em empresas de médio e grande porte, a contratação de serviços de reestruturação empresarial pode gerar
-                ganhos significativos em lucratividade, eficiência operacional,
+                ganhos significativos em lucratividade, eficiência operacional, expansão de novos negócios, controle
+                financeiro e competitividade.
               </p>
-              <p className="body-copy">expansão de novos negócios, controle financeiro e competitividade.</p>
             </div>
           </div>
         </section>
