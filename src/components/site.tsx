@@ -24,7 +24,7 @@ export function SiteHeader() {
         Quem somos
       </Link>
       <Link to="/solucoes" onClick={() => setOpen(false)}>
-        Nossas soluções <ChevronDown size={12} />
+        Nossas soluções
       </Link>
       <Link to="/perspectivas" onClick={() => setOpen(false)}>
         Perspectivas
