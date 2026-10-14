@@ -37,13 +37,10 @@ function About() {
                 Uma visão de futuro
               </h2>
               <p className="body-copy">
-                Acreditamos na força de uma transformação construída com as pessoas. Entender o contexto, escutar os
-                desafios e conectar diferentes perspectivas é o nosso ponto de partida
+                Em empresas de médio e grande porte, a contratação de serviços de reestruturação empresarial pode gerar
+                ganhos significativos em lucratividade, eficiência operacional,
               </p>
-              <p className="body-copy">
-                Da estratégia à evolução dos processos, da tecnologia ao desenvolvimento de lideranças: nossa abordagem
-                coloca o negócio no centro e a colaboração em cada etapa
-              </p>
+              <p className="body-copy">expansão de novos negócios, controle financeiro e competitividade.</p>
             </div>
           </div>
         </section>
