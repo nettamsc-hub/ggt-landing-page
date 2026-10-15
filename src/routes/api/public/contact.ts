@@ -77,17 +77,13 @@ export const Route = createFileRoute("/api/public/contact")({
           },
         });
 
-        const { data, error } = await supabase
-          .from("contact_submissions")
-          .insert({
-            nome: parsed.data.nome,
-            email: parsed.data.email,
-            empresa: parsed.data.empresa || null,
-            interesse: parsed.data.interesse || null,
-            mensagem: parsed.data.mensagem,
-          })
-          .select("id")
-          .single();
+        const { error } = await supabase.from("contact_submissions").insert({
+          nome: parsed.data.nome,
+          email: parsed.data.email,
+          empresa: parsed.data.empresa || null,
+          interesse: parsed.data.interesse || null,
+          mensagem: parsed.data.mensagem,
+        });
 
         if (error) {
           console.error("[contact] insert failed:", error);
