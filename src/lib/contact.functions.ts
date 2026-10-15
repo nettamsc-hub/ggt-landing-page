@@ -28,19 +28,15 @@ export const submitContact = createServerFn({ method: "POST" })
       },
     });
 
-    const { data: row, error } = await supabase
-      .from("contact_submissions")
-      .insert({
-        nome: data.nome,
-        email: data.email,
-        empresa: data.empresa || null,
-        interesse: data.interesse,
-        mensagem: data.mensagem,
-      })
-      .select("id")
-      .single();
+    const { error } = await supabase.from("contact_submissions").insert({
+      nome: data.nome,
+      email: data.email,
+      empresa: data.empresa || null,
+      interesse: data.interesse,
+      mensagem: data.mensagem,
+    });
 
     if (error) throw new Error("Não foi possível registrar sua mensagem.");
 
-    return { id: row.id };
+    return { ok: true };
   });
