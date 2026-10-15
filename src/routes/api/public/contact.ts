@@ -80,9 +80,9 @@ export const Route = createFileRoute("/api/public/contact")({
         const { error } = await supabase.from("contact_submissions").insert({
           nome: parsed.data.nome,
           email: parsed.data.email,
-          empresa: parsed.data.empresa || undefined,
-          interesse: parsed.data.interesse || undefined,
           mensagem: parsed.data.mensagem,
+          ...(parsed.data.empresa ? { empresa: parsed.data.empresa } : {}),
+          ...(parsed.data.interesse ? { interesse: parsed.data.interesse } : {}),
         });
 
         if (error) {
