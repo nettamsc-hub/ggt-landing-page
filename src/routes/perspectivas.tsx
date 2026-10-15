@@ -6,6 +6,7 @@ export const Route = createFileRoute("/perspectivas")({
     pageHead(
       "Perspectivas",
       "Reflexões GGT sobre estratégia, transformação digital, liderança e cultura organizacional.",
+      { path: "/perspectivas", type: "CollectionPage" },
     ),
   component: Perspectives,
 });

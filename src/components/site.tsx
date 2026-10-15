@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown, Globe2, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+export { pageHead } from "@/lib/seo";
 
 export function Brand() {
   return (
@@ -123,15 +124,3 @@ export function PageHeading({ label, title, text }: { label: string; title: stri
   );
 }
 
-export function pageHead(title: string, description: string) {
-  return {
-    meta: [
-      { title: `${title} | GGT Transformação Empresarial` },
-      { name: "description", content: description },
-      { property: "og:title", content: `${title} | GGT` },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  };
-}

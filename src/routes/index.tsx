@@ -12,8 +12,9 @@ import team from "@/assets/ggt-team.jpg";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
-      "Estratégia que transforma",
-      "GGT Transformação Empresarial. Conectamos estratégia, tecnologia e pessoas para construir o próximo capítulo da sua empresa",
+      "Estratégia e transformação empresarial",
+      "Conheça a GGT: estratégia e gestão, transformação digital e desenvolvimento de pessoas para ampliar as possibilidades da sua empresa.",
+      { path: "/" },
     ),
   component: Index,
 });

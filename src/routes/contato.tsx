@@ -7,7 +7,8 @@ export const Route = createFileRoute("/contato")({
   head: () =>
     pageHead(
       "Fale com a GGT",
-      "Comece uma conversa sobre os desafios e as possibilidades de transformação da sua empresa.",
+      "Conte à GGT os desafios da sua empresa em estratégia, tecnologia ou pessoas. Prepare sua mensagem para iniciar uma conversa sobre transformação empresarial.",
+      { path: "/contato", type: "ContactPage" },
     ),
   component: Contact,
 });
