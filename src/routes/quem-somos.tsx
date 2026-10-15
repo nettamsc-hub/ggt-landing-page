@@ -6,6 +6,7 @@ export const Route = createFileRoute("/quem-somos")({
     pageHead(
       "Quem somos",
       "Conheça a GGT Transformação Empresarial e nossa visão integrada de estratégia, tecnologia e pessoas.",
+      { path: "/quem-somos", type: "AboutPage" },
     ),
   component: About,
 });
