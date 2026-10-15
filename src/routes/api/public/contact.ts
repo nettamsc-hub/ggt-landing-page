@@ -90,7 +90,7 @@ export const Route = createFileRoute("/api/public/contact")({
           return json({ error: "Não foi possível registrar sua mensagem. Tente novamente." }, 500);
         }
 
-        return json({ ok: true, id: data.id });
+        return json({ ok: true });
       },
     },
   },
