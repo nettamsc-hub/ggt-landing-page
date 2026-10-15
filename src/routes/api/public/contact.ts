@@ -81,8 +81,8 @@ export const Route = createFileRoute("/api/public/contact")({
           nome: parsed.data.nome,
           email: parsed.data.email,
           mensagem: parsed.data.mensagem,
-          ...(parsed.data.empresa ? { empresa: parsed.data.empresa } : {}),
-          ...(parsed.data.interesse ? { interesse: parsed.data.interesse } : {}),
+          interesse: parsed.data.interesse || "Outros assuntos",
+          empresa: parsed.data.empresa || null,
         });
 
         if (error) {
