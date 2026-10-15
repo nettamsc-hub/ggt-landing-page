@@ -86,7 +86,6 @@ export const Route = createFileRoute("/api/public/contact")({
         });
 
         if (error) {
-          console.error("[contact] insert failed:", error);
           return json({ error: "Não foi possível registrar sua mensagem. Tente novamente." }, 500);
         }
 
