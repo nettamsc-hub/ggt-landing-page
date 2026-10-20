@@ -32,8 +32,8 @@ export function SolutionCards() {
   return (
     <>
       <div className="solutions-grid">
-        {solutions.map((item, i) => {
-          const Icon = [ChartNoAxesCombined, Workflow, UsersRound][i];
+        {solutions.map((item) => {
+          const Icon = solutionIcons[item.icon];
           return (
             <article className="solution-card" key={item.title}>
               {Icon && <Icon className="solution-icon" />}
