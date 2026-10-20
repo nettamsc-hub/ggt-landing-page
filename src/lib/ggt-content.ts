@@ -1,27 +1,43 @@
 export const solutions = [
   {
     title: "Recursos Humanos",
-    description: `Seleção, Treinamento,
-       Desenvolvimento e NR1,
-       Dept. Pessoal / e-Social.`,
+    description: "Seleção, Treinamento<br /> Desenvolvimento e NR1<br /> Dept. Pessoal / e-Social.",
+    detail: "Seleção, Treinamento<br /> Desenvolvimento e NR1<br /> Dept. Pessoal / e-Social.",
     label: "Visão que move negócios",
     icon: "strategy",
   },
   {
-    title: "Transformação digital",
-    description:
-      "Tecnologia a serviço do seu negócio. Redesenhamos processos para abrir espaço à inovação e à eficiência.",
-    detail:
-      "Diagnóstico de maturidade digital, revisão de processos, automação e uso estratégico de dados. O ponto de partida é sempre o desafio real da sua empresa.",
+    title: "Reestruturação Empresarial",
+    description: "Avaliação<br /> Fluxogramas<br /> Processos.",
+    detail: "Avaliação<br /> Fluxogramas<br /> Processos.",
     label: "Inovação com propósito",
     icon: "digital",
   },
   {
-    title: "Pessoas e organização",
-    description:
-      "A transformação começa com pessoas. Desenvolvemos lideranças e organizações preparadas para o próximo passo.",
-    detail:
-      "Desenvolvimento de lideranças, cultura organizacional e gestão da mudança. Trabalhamos para alinhar pessoas e estratégia, respeitando o contexto de cada organização.",
+    title: "Governança e Gestão de TI",
+    description: "Gestão de TI alinhada ao negócio​.",
+    detail: "Gestão de TI alinhada ao negócio​.",
+    label: "Potencial que se transforma",
+    icon: "people",
+  },
+  {
+    title: "Vendas e Marketing",
+    description: "Treinamento<br /> Desenvolvimento<br /> Acompanhamento.",
+    detail: "Treinamento<br /> Desenvolvimento<br /> Acompanhamento.",
+    label: "Potencial que se transforma",
+    icon: "people",
+  },
+  {
+    title: "Inteligência Estratégica de Negócios",
+    description: "Data Science<br /> Big Data Analytics.",
+    detail: "Data Science<br /> Big Data Analytics.",
+    label: "Potencial que se transforma",
+    icon: "people",
+  },
+  {
+    title: "Atendimento ao Cliente",
+    description: "Treinamento<br /> Desenvolvimento<br /> Processos.",
+    detail: "Treinamento<br /> Desenvolvimento<br /> Processos.",
     label: "Potencial que se transforma",
     icon: "people",
   },
