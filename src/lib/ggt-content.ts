@@ -1,29 +1,29 @@
 export const solutions = [
   {
     title: "Recursos Humanos",
-    description: "Seleção, Treinamento\n Desenvolvimento e NR1\n Dept. Pessoal / e-Social.",
-    detail: "Seleção, Treinamento\n Desenvolvimento e NR1\n Dept. Pessoal / e-Social.",
+    description:
+      "Desenvolvemos estratégias de gestão de pessoas para potencializar talentos, otimizar equipes e fortalecer a cultura organizacional. Atuamos no desenvolvimento de lideranças, melhoria do clima organizacional e alinhamento dos colaboradores aos objetivos estratégicos da empresa.",
     label: "Visão que move negócios",
     icon: "users-round",
   },
   {
     title: "Reestruturação Empresarial",
-    description: "Avaliação\n Fluxogramas\n Processos.",
-    detail: "Avaliação\n Fluxogramas\n Processos.",
+    description:
+      "Identificamos oportunidades de melhoria e implementamos soluções para otimizar processos, reduzir custos e aumentar a eficiência operacional. Nosso foco é recuperar a rentabilidade, fortalecer a estrutura organizacional e preparar a empresa para um crescimento sustentável.",
     label: "Inovação com propósito",
     icon: "building-2",
   },
   {
     title: "Governança e Gestão de TI",
-    description: "Gestão de TI alinhada ao negócio​.",
-    detail: "Gestão de TI alinhada ao negócio​.",
+    description:
+      "Alinhamos a tecnologia aos objetivos do negócio, aprimorando processos, segurança da informação e gestão de recursos tecnológicos. Implementamos práticas de governança que promovem eficiência, controle, redução de riscos e maior valor estratégico para a organização.",
     label: "Potencial que se transforma",
     icon: "server-cog",
   },
   {
     title: "Vendas e Marketing",
-    description: "Treinamento\n Desenvolvimento\n Acompanhamento.",
-    detail: "Treinamento\n Desenvolvimento\n Acompanhamento.",
+    description:
+      "Desenvolvemos estratégias comerciais e de marketing para ampliar a presença no mercado, atrair clientes e impulsionar resultados. Atuamos na otimização de processos de vendas, posicionamento da marca e identificação de oportunidades para aumentar a competitividade e a receita.",
     label: "Potencial que se transforma",
     icon: "megaphone",
   },
@@ -31,15 +31,13 @@ export const solutions = [
     title: "Inteligência Estratégica de Negócios",
     description:
       "Reestruturamos empresas por meio de Data Science, Big Data e Analytics, transformando dados em inteligência estratégica. Com uma visão integrada do negócio, identificamos oportunidades, otimizamos processos, reduzimos custos e apoiamos decisões mais assertivas, impulsionando a eficiência operacional, a inovação e o crescimento sustentável.",
-    detail:
-      "Reestruturamos empresas por meio de Data Science, Big Data e Analytics, transformando dados em inteligência estratégica. Com uma visão integrada do negócio, identificamos oportunidades, otimizamos processos, reduzimos custos e apoiamos decisões mais assertivas, impulsionando a eficiência operacional, a inovação e o crescimento sustentável.",
     label: "Potencial que se transforma",
     icon: "brain-circuit",
   },
   {
     title: "Atendimento ao Cliente",
-    description: "Treinamento\n Desenvolvimento\n Processos.",
-    detail: "Treinamento\n Desenvolvimento\n Processos.",
+    description:
+      "Aprimoramos a experiência do cliente por meio da otimização dos processos de atendimento, da melhoria da comunicação e do desenvolvimento de equipes. Nosso objetivo é aumentar a satisfação, fortalecer relacionamentos, fidelizar clientes e contribuir para o crescimento sustentável do negócio.",
     label: "Potencial que se transforma",
     icon: "headset",
   },
