@@ -2,42 +2,42 @@ export const solutions = [
   {
     title: "Recursos Humanos",
     description:
-      "Desenvolvemos estratégias de gestão de pessoas para potencializar talentos, otimizar equipes e fortalecer a cultura organizacional. Atuamos no desenvolvimento de lideranças, melhoria do clima organizacional e alinhamento dos colaboradores aos objetivos estratégicos da empresa.",
+      "Desenvolvemos estratégias de gestão de pessoas para potencializar talentos, fortalecer lideranças, melhorar o clima organizacional e alinhar equipes aos objetivos estratégicos da empresa.",
     label: "Visão que move negócios",
     icon: "users-round",
   },
   {
     title: "Reestruturação Empresarial",
     description:
-      "Identificamos oportunidades de melhoria e implementamos soluções para otimizar processos, reduzir custos e aumentar a eficiência operacional. Nosso foco é recuperar a rentabilidade, fortalecer a estrutura organizacional e preparar a empresa para um crescimento sustentável.",
+      "Identificamos oportunidades e implementamos soluções para otimizar processos, reduzir custos, recuperar a rentabilidade e fortalecer a estrutura organizacional, promovendo eficiência e crescimento sustentável.",
     label: "Inovação com propósito",
     icon: "building-2",
   },
   {
     title: "Governança e Gestão de TI",
     description:
-      "Alinhamos a tecnologia aos objetivos do negócio, aprimorando processos, segurança da informação e gestão de recursos tecnológicos. Implementamos práticas de governança que promovem eficiência, controle, redução de riscos e maior valor estratégico para a organização.",
+      "Alinhamos a tecnologia aos objetivos do negócio, aprimorando processos, segurança da informação e gestão de recursos tecnológicos para aumentar a eficiência, reduzir riscos e gerar valor estratégico.",
     label: "Potencial que se transforma",
     icon: "server-cog",
   },
   {
     title: "Vendas e Marketing",
     description:
-      "Desenvolvemos estratégias comerciais e de marketing para ampliar a presença no mercado, atrair clientes e impulsionar resultados. Atuamos na otimização de processos de vendas, posicionamento da marca e identificação de oportunidades para aumentar a competitividade e a receita.",
+      "Criamos estratégias comerciais e de marketing para fortalecer a marca, atrair clientes, otimizar vendas e identificar oportunidades de mercado, ampliando a competitividade e impulsionando a receita.",
     label: "Potencial que se transforma",
     icon: "megaphone",
   },
   {
     title: "Inteligência Estratégica de Negócios",
     description:
-      "Reestruturamos empresas por meio de Data Science, Big Data e Analytics, transformando dados em inteligência estratégica. Com uma visão integrada do negócio, identificamos oportunidades, otimizamos processos, reduzimos custos e apoiamos decisões mais assertivas, impulsionando a eficiência operacional, a inovação e o crescimento sustentável.",
+      "Utilizamos Data Science, Big Data e Analytics para transformar dados em inteligência estratégica, identificar oportunidades, otimizar processos, reduzir custos e apoiar decisões que impulsionam a inovação e o crescimento sustentável.",
     label: "Potencial que se transforma",
     icon: "brain-circuit",
   },
   {
     title: "Atendimento ao Cliente",
     description:
-      "Aprimoramos a experiência do cliente por meio da otimização dos processos de atendimento, da melhoria da comunicação e do desenvolvimento de equipes. Nosso objetivo é aumentar a satisfação, fortalecer relacionamentos, fidelizar clientes e contribuir para o crescimento sustentável do negócio.",
+      "Otimizamos processos de atendimento, aprimoramos a comunicação e desenvolvemos equipes para melhorar a experiência do cliente, aumentar a satisfação, fortalecer relacionamentos e promover a fidelização.",
     label: "Potencial que se transforma",
     icon: "headset",
   },
