@@ -1,10 +1,9 @@
 export const solutions = [
   {
-    title: "Estratégia e gestão",
-    description:
-      "Clareza para decidir. Direção para crescer. Conectamos a visão do negócio a um plano de ação consistente.",
-    detail:
-      "Planejamento estratégico, modelos de gestão, indicadores de desempenho e estruturação de negócios. Uma abordagem que conecta prioridades, recursos e execução.",
+    title: "Recursos Humanos",
+    description: `Seleção, Treinamento,
+       Desenvolvimento e NR1,
+       Dept. Pessoal / e-Social.`,
     label: "Visão que move negócios",
     icon: "strategy",
   },
