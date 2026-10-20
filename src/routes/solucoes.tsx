@@ -30,7 +30,7 @@ function Solutions() {
       <main>
         <PageHeading
           label="NOSSAS SOLUÇÕES"
-          title="Visão integrada. Impacto real."
+          title="Visão integrada com base em dados."
           text="Cada negócio tem seu contexto. Conectamos diferentes perspectivas para construir uma transformação que faz sentido para a sua empresa."
         />
         <section className="page-body">
