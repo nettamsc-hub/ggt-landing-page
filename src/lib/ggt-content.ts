@@ -29,7 +29,8 @@ export const solutions = [
   },
   {
     title: "Inteligência Estratégica de Negócios",
-    description: "Data Science\n Big Data Analytics.",
+    description:
+      "Reestruturamos empresas por meio de Data Science, Big Data e Analytics, transformando dados em inteligência estratégica. Com uma visão integrada do negócio, identificamos oportunidades, otimizamos processos, reduzimos custos e apoiamos decisões mais assertivas, impulsionando a eficiência operacional, a inovação e o crescimento sustentável.",
     detail:
       "Reestruturamos empresas por meio de Data Science, Big Data e Analytics, transformando dados em inteligência estratégica. Com uma visão integrada do negócio, identificamos oportunidades, otimizamos processos, reduzimos custos e apoiamos decisões mais assertivas, impulsionando a eficiência operacional, a inovação e o crescimento sustentável.",
     label: "Potencial que se transforma",
