@@ -28,19 +28,41 @@ const solutionIcons: Record<string, LucideIcon> = {
 };
 
 export function SolutionCards() {
+  const [selected, setSelected] = useState<(typeof solutions)[number] | null>(null);
   return (
-    <div className="solutions-grid">
-      {solutions.map((item) => {
-        const Icon = solutionIcons[item.icon];
-        return (
-          <article className="solution-card" key={item.title}>
-            {Icon && <Icon className="solution-icon" />}
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-          </article>
-        );
-      })}
-    </div>
+    <>
+      <div className="solutions-grid">
+        {solutions.map((item, i) => {
+          const Icon = [ChartNoAxesCombined, Workflow, UsersRound][i];
+          return (
+            <article className="solution-card" key={item.title}>
+              {Icon && <Icon className="solution-icon" />}
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <Button variant="editorial" className="text-action" onClick={() => setSelected(item)}>
+                Conheça a solução <ArrowRight />
+              </Button>
+            </article>
+          );
+        })}
+      </div>
+      <Dialog
+        open={selected !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelected(null);
+        }}
+      >
+        <DialogContent>
+          {selected && (
+            <>
+              <div className="section-kicker">{selected.label}</div>
+              <DialogTitle>{selected.title}</DialogTitle>
+              <DialogDescription className="dialog-text">{selected.detail}</DialogDescription>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 
@@ -82,12 +104,7 @@ export function PerspectiveCards() {
         <DialogContent className="editorial-dialog">
           {selected && (
             <>
-              <img
-                src={images[selected.image as keyof typeof images]}
-                alt=""
-                width={1024}
-                height={768}
-              />
+              <img src={images[selected.image as keyof typeof images]} alt="" width={1024} height={768} />
               <div className="section-kicker">{selected.category}</div>
               <DialogTitle>{selected.title}</DialogTitle>
               <DialogDescription className="dialog-text">{selected.text}</DialogDescription>

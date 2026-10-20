@@ -37,12 +37,7 @@
   --border: oklch(0.88 0.004 140);
   --inverse: oklch(0.145 0.004 140);
   --inverse-foreground: oklch(0.98 0 0);
-  --hero-shade: linear-gradient(
-    90deg,
-    oklch(0.1 0.01 140 / 85%),
-    oklch(0.1 0.01 140 / 28%) 60%,
-    transparent
-  );
+  --hero-shade: linear-gradient(90deg, oklch(0.1 0.01 140 / 85%), oklch(0.1 0.01 140 / 28%) 60%, transparent);
 }
 @layer base {
   * {
@@ -359,6 +354,11 @@
   font-size: 13px;
   line-height: 1.8;
   margin-bottom: 20px;
+}
+.solution-card .text-action {
+  margin-top: auto;
+  width: 100%;
+  justify-content: space-between;
 }
 .perspectives-section {
   padding: 67px 0 74px;
