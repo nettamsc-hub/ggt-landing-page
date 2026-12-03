@@ -5,6 +5,7 @@ import { ArrowRight, ArrowDown, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteHeader, SiteFooter, ContactBand, pageHead } from "@/components/site";
 import { SolutionCards, PerspectiveCards } from "@/components/content-cards";
+import { nr1Content } from "@/lib/ggt-content";
 import architecture from "@/assets/ggt-architecture.jpg";
 import innovation from "@/assets/ggt-innovation.jpg";
 import team from "@/assets/ggt-team.jpg";
@@ -121,14 +122,34 @@ function Index() {
             </div>
             <div>
               <p className="intro-description">
-                Acreditamos que a transformação acontece quando visão e ação se encontram. Na GGT, unimos conhecimento,
-                proximidade e uma perspectiva integrada para apoiar empresas em seus desafios mais importantes
+                Acreditamos que a transformação acontece quando visão e ação se encontram. Na GGT,
+                unimos conhecimento, proximidade e uma perspectiva integrada para apoiar empresas em
+                seus desafios mais importantes
               </p>
               <Button variant="editorial" className="text-action" asChild>
                 <Link to="/quem-somos">
                   Conheça a GGT <ArrowRight />
                 </Link>
               </Button>
+            </div>
+          </div>
+        </section>
+        <section className="nr1-section" aria-labelledby="nr1-title">
+          <div className="site-container">
+            <h2 className="section-heading nr1-title" id="nr1-title">
+              {nr1Content.title}
+            </h2>
+            <div className="nr1-layout">
+              <div className="nr1-copy">
+                <h3>{nr1Content.obligationTitle}</h3>
+                <p>{nr1Content.riskDescription}</p>
+                <p>{nr1Content.requirementsDescription}</p>
+              </div>
+              <div className="nr1-consulting nr1-copy">
+                <h3>{nr1Content.consultingTitle}</h3>
+                <p>{nr1Content.consultingDescription}</p>
+                <p className="nr1-closing">{nr1Content.closing}</p>
+              </div>
             </div>
           </div>
         </section>

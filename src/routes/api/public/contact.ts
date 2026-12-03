@@ -38,6 +38,11 @@ function json(body: unknown, status = 200) {
 export const Route = createFileRoute("/api/public/contact")({
   server: {
     handlers: {
+      ANY: () =>
+        new Response(JSON.stringify({ error: "Método não permitido." }), {
+          status: 405,
+          headers: { "Content-Type": "application/json", Allow: "POST" },
+        }),
       POST: async ({ request }) => {
         const ip =
           request.headers.get("cf-connecting-ip") ??

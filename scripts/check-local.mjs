@@ -1,0 +1,66 @@
+import assert from "node:assert/strict";
+
+const base = process.argv[2] ?? "http://127.0.0.1:8080";
+const expectedSiteUrl = process.argv[3]?.replace(/\/+$/, "");
+const paths = ["/", "/quem-somos", "/solucoes", "/perspectivas", "/contato"];
+const assets = new Set(["/favicon.svg"]);
+
+for (const path of paths) {
+  const response = await fetch(new URL(path, base), { headers: { accept: "text/html" } });
+  assert.equal(response.status, 200, path);
+  assert.match(response.headers.get("content-type") ?? "", /text\/html/);
+  const html = await response.text();
+  assert.match(html, /<html[^>]+lang="pt-BR"/);
+  assert.match(html, /<h1[\s>]/);
+  assert.match(html, /<title>[^<]+GGT/);
+  assert.match(html, /name="description" content="[^"]+"/);
+  assert.match(html, /property="og:title"/);
+  for (const route of paths) assert.ok(html.includes(`href="${route}"`), `${path}: link ${route}`);
+
+  if (path === "/") assert.ok(html.includes("Sua indústria está em conformidade"));
+  if (expectedSiteUrl) {
+    assert.ok(html.includes(`rel="canonical" href="${expectedSiteUrl}${path}"`));
+    assert.ok(html.includes(`property="og:url" content="${expectedSiteUrl}${path}"`));
+    const jsonLd = html.match(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/s);
+    assert.ok(jsonLd, `${path}: JSON-LD`);
+    const graph = JSON.parse(jsonLd[1])["@graph"];
+    assert.ok(graph.some((entity) => entity.url === `${expectedSiteUrl}${path}`));
+    if (path === "/solucoes") {
+      assert.equal(graph.filter((entity) => entity["@type"] === "Service").length, 6);
+    }
+  }
+  for (const match of html.matchAll(/(?:src|href)="(\/[^"<>]+)"/g)) {
+    if (/\.(?:css|js|jpg|png|svg)(?:\?|$)/.test(match[1])) assets.add(match[1]);
+  }
+  console.log(`PASS SSR, metadata and navigation links: ${path}`);
+}
+
+for (const path of assets) {
+  const response = await fetch(new URL(path, base));
+  assert.equal(response.status, 200, path);
+  const size = (await response.arrayBuffer()).byteLength;
+  // Start's development stylesheet can be empty when routes have no scoped CSS.
+  assert.ok(size > 0 || path.startsWith("/@tanstack-start/styles.css?"), path);
+  assert.doesNotMatch(response.headers.get("content-type") ?? "", /text\/html/, path);
+}
+console.log(`PASS assets: ${assets.size}`);
+
+const endpoint = new URL("/api/public/contact", base);
+const get = await fetch(endpoint);
+assert.equal(get.status, 405);
+for (const body of ["{", "{}"]) {
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body,
+  });
+  assert.equal(response.status, 400);
+  assert.ok((await response.json()).error);
+}
+console.log("PASS contact API: GET 405, malformed JSON 400, invalid fields 400 (no writes)");
+
+const notFound = await fetch(new URL("/pagina-inexistente", base), {
+  headers: { accept: "text/html" },
+});
+assert.equal(notFound.status, 404);
+console.log("PASS unknown route: 404");

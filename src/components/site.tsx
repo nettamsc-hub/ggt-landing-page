@@ -112,7 +112,15 @@ export function ContactBand() {
   );
 }
 
-export function PageHeading({ label, title, text }: { label: string; title: string; text: string }) {
+export function PageHeading({
+  label,
+  title,
+  text,
+}: {
+  label: string;
+  title: string;
+  text: string;
+}) {
   return (
     <section className="page-heading">
       <div className="site-container">
@@ -123,4 +131,3 @@ export function PageHeading({ label, title, text }: { label: string; title: stri
     </section>
   );
 }
-

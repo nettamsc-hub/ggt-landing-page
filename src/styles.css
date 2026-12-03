@@ -37,7 +37,12 @@
   --border: oklch(0.88 0.004 140);
   --inverse: oklch(0.145 0.004 140);
   --inverse-foreground: oklch(0.98 0 0);
-  --hero-shade: linear-gradient(90deg, oklch(0.1 0.01 140 / 85%), oklch(0.1 0.01 140 / 28%) 60%, transparent);
+  --hero-shade: linear-gradient(
+    90deg,
+    oklch(0.1 0.01 140 / 85%),
+    oklch(0.1 0.01 140 / 28%) 60%,
+    transparent
+  );
 }
 @layer base {
   * {
@@ -301,6 +306,47 @@
   gap: 22px;
   margin-top: 17px;
   justify-content: flex-start;
+}
+.nr1-section {
+  padding: clamp(40px, 6vw, 72px) 0;
+  border-top: 1px solid var(--border);
+}
+.nr1-title {
+  max-width: 960px;
+  margin-bottom: 32px;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  overflow-wrap: break-word;
+}
+.nr1-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.nr1-copy {
+  min-width: 0;
+  display: grid;
+  gap: 20px;
+  overflow-wrap: break-word;
+}
+.nr1-copy h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.nr1-copy p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--muted-foreground);
+}
+.nr1-consulting {
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--secondary);
+  border-top: 3px solid var(--primary);
+}
+.nr1-copy .nr1-closing {
+  color: var(--foreground);
+  font-weight: 600;
 }
 .solutions-band {
   background: var(--secondary);
@@ -625,6 +671,9 @@
   .intro-layout {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+  .nr1-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
   .section-heading {
     font-size: 31px;

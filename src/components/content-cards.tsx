@@ -83,7 +83,12 @@ export function PerspectiveCards() {
         <DialogContent className="editorial-dialog">
           {selected && (
             <>
-              <img src={images[selected.image as keyof typeof images]} alt="" width={1024} height={768} />
+              <img
+                src={images[selected.image as keyof typeof images]}
+                alt=""
+                width={1024}
+                height={768}
+              />
               <div className="section-kicker">{selected.category}</div>
               <DialogTitle>{selected.title}</DialogTitle>
               <DialogDescription className="dialog-text">{selected.text}</DialogDescription>
