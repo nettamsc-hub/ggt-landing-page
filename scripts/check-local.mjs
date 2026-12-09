@@ -59,6 +59,28 @@ for (const body of ["{", "{}"]) {
 }
 console.log("PASS contact API: GET 405, malformed JSON 400, invalid fields 400 (no writes)");
 
+const oversized = new Uint8Array(32 * 1024 + 1).fill(32);
+for (const streaming of [false, true]) {
+  const body = streaming
+    ? new ReadableStream({
+        start(controller) {
+          controller.enqueue(oversized.subarray(0, 16 * 1024));
+          controller.enqueue(oversized.subarray(16 * 1024));
+          controller.close();
+        },
+      })
+    : oversized;
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body,
+    ...(streaming ? { duplex: "half" } : {}),
+  });
+  assert.equal(response.status, 413);
+  assert.deepEqual(await response.json(), { error: "Pedido excede o tamanho permitido." });
+}
+console.log("PASS contact API: oversized bodies 413 with and without Content-Length (no writes)");
+
 const notFound = await fetch(new URL("/pagina-inexistente", base), {
   headers: { accept: "text/html" },
 });

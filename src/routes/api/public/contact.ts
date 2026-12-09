@@ -4,12 +4,49 @@ import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 
 const contactSchema = z.object({
-  nome: z.string().trim().min(1, "Nome é obrigatório").max(100),
-  email: z.string().trim().email("E-mail inválido").max(255),
+  nome: z.string().trim().min(1, { error: "Nome é obrigatório" }).max(100),
+  email: z
+    .string()
+    .trim()
+    .pipe(z.email({ error: "E-mail inválido" }).max(255)),
   empresa: z.string().trim().max(150).optional().or(z.literal("")),
   interesse: z.string().trim().max(100).optional().or(z.literal("")),
-  mensagem: z.string().trim().min(1, "Mensagem é obrigatória").max(2000),
+  mensagem: z.string().trim().min(1, { error: "Mensagem é obrigatória" }).max(2000),
 });
+
+// Allows all fields at their limits, including escaped Unicode in JSON.
+const MAX_BODY_BYTES = 32 * 1024;
+class BodyTooLargeError extends Error {}
+
+async function readContactJson(request: Request): Promise<unknown> {
+  const declaredLength = request.headers.get("content-length");
+  if (declaredLength !== null && Number(declaredLength) > MAX_BODY_BYTES) {
+    void request.body?.cancel().catch(() => {});
+    throw new BodyTooLargeError();
+  }
+  if (!request.body) throw new SyntaxError("Empty body");
+
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_BODY_BYTES) {
+        void reader.cancel().catch(() => {});
+        throw new BodyTooLargeError();
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+    text += decoder.decode();
+    return JSON.parse(text);
+  } finally {
+    reader.releaseLock();
+  }
+}
 
 // Simple in-memory rate limit: max 5 submissions per IP per 10 minutes.
 const submissions = new Map<string, number[]>();
@@ -57,8 +94,11 @@ export const Route = createFileRoute("/api/public/contact")({
 
         let payload: unknown;
         try {
-          payload = await request.json();
-        } catch {
+          payload = await readContactJson(request);
+        } catch (error) {
+          if (error instanceof BodyTooLargeError) {
+            return json({ error: "Pedido excede o tamanho permitido." }, 413);
+          }
           return json({ error: "Pedido inválido." }, 400);
         }
 
