@@ -3,6 +3,14 @@
   "name": "ggt-empresarial",
   "main": "src/server.ts",
   "compatibility_date": "2026-12-03",
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ggt-empresarial-db",
+      "database_id": "3836aa04-fd09-4cc3-9760-226cab276860",
+      "migrations_dir": "drizzle/migrations/sqlite"
+    }
+  ]
 }

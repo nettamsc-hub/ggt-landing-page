@@ -1,11 +1,8 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { insert, createClient } = vi.hoisted(() => ({
-  insert: vi.fn(),
-  createClient: vi.fn(),
-}));
-vi.mock("@supabase/supabase-js", () => ({ createClient }));
+const { insert } = vi.hoisted(() => ({ insert: vi.fn() }));
+vi.mock("@/lib/db.server", () => ({ insertContactSubmission: insert }));
 
 import { Route } from "../routes/api/public/contact";
 
@@ -34,8 +31,7 @@ function post(body: BodyInit | null, headers: HeadersInit = {}) {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  createClient.mockReturnValue({ from: vi.fn().mockReturnValue({ insert }) });
-  insert.mockResolvedValue({ error: null });
+  insert.mockResolvedValue(undefined);
 });
 
 describe("contact endpoint", () => {
@@ -72,7 +68,7 @@ describe("contact endpoint", () => {
     const response = await post(JSON.stringify(payload));
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({ error: expect.any(String) });
-    expect(createClient).not.toHaveBeenCalled();
+    expect(insert).not.toHaveBeenCalled();
   });
 
   it.each(["nome", "email", "empresa", "interesse", "mensagem"] as const)(
@@ -84,7 +80,7 @@ describe("contact endpoint", () => {
           ? `${"a".repeat(64)}@${"b".repeat(63)}.${"c".repeat(63)}.${"d".repeat(63)}`
           : "a".repeat(limits[field] + 1);
       expect((await post(JSON.stringify({ ...valid, [field]: value }))).status).toBe(400);
-      expect(createClient).not.toHaveBeenCalled();
+      expect(insert).not.toHaveBeenCalled();
     },
   );
 
@@ -103,7 +99,7 @@ describe("contact endpoint", () => {
 
   it.each(["{", "", "null"])('rejects malformed or invalid JSON "%s"', async (body) => {
     expect((await post(body)).status).toBe(400);
-    expect(createClient).not.toHaveBeenCalled();
+    expect(insert).not.toHaveBeenCalled();
   });
 
   it("rejects oversized Content-Length without reading the stream", async () => {
@@ -111,7 +107,7 @@ describe("contact endpoint", () => {
     const stream = new ReadableStream({ cancel }, { highWaterMark: 0 });
     expect((await post(stream, { "content-length": String(limit + 1) })).status).toBe(413);
     expect(cancel).toHaveBeenCalled();
-    expect(createClient).not.toHaveBeenCalled();
+    expect(insert).not.toHaveBeenCalled();
   });
 
   it.each([{}, { "content-length": "1" }])(
@@ -128,13 +124,13 @@ describe("contact endpoint", () => {
       expect(response.status).toBe(413);
       expect(await response.json()).toEqual({ error: "Pedido excede o tamanho permitido." });
       expect(cancel).toHaveBeenCalled();
-      expect(createClient).not.toHaveBeenCalled();
+      expect(insert).not.toHaveBeenCalled();
     },
   );
 
   it("measures UTF-8 bytes and rejects before JSON parsing", async () => {
     expect((await post(`"${"á".repeat(limit / 2)}"`)).status).toBe(413);
-    expect(createClient).not.toHaveBeenCalled();
+    expect(insert).not.toHaveBeenCalled();
   });
 
   it("accepts exactly the byte limit", async () => {
@@ -145,7 +141,7 @@ describe("contact endpoint", () => {
   });
 
   it("preserves database errors without claiming delivery", async () => {
-    insert.mockResolvedValue({ error: { message: "private detail" } });
+    insert.mockRejectedValue(new Error("private detail"));
     const response = await post(JSON.stringify(valid));
     expect(response.status).toBe(500);
     expect(await response.json()).toEqual({
@@ -163,6 +159,6 @@ describe("contact endpoint", () => {
     const submit = () => post("{}", { "cf-connecting-ip": "rate-limit-test" });
     for (let attempt = 0; attempt < 5; attempt++) expect((await submit()).status).toBe(400);
     expect((await submit()).status).toBe(429);
-    expect(createClient).not.toHaveBeenCalled();
+    expect(insert).not.toHaveBeenCalled();
   });
 });

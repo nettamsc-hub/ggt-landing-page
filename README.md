@@ -1,109 +1,168 @@
 # GGT Transformação Empresarial
 
-Site institucional em React, TanStack Start, TypeScript e Tailwind CSS. A etapa 01 prepara a execução local no Cloudflare Workers com o plugin oficial do Vite e workerd. Não houve deploy, criação de recursos remotos ou migração do banco.
+Site institucional em React, TanStack Start, TypeScript e Tailwind CSS, executado no Cloudflare Workers com o plugin oficial do Vite. A etapa 02 substitui a persistência de contatos Supabase por Cloudflare D1 e Drizzle ORM. Nenhum recurso remoto foi criado, migrado ou excluído nesta etapa.
 
 ## Desenvolvimento local
 
-Use Node.js 22.14 ou superior e npm. O `package-lock.json` é o lockfile oficial; os arquivos Bun preexistentes foram preservados, mas não devem orientar novas instalações.
+Use Node.js 22.14 ou superior e npm. `package-lock.json` é o lockfile oficial; os arquivos Bun legados estão preservados.
 
 ```sh
 npm ci
-# Apenas em um checkout novo, sem .env local:
+# Somente em um checkout novo: não sobrescreva um .env existente.
 cp .env.example .env
-# Substitua os exemplos conforme necessário. Nunca sobrescreva seu .env existente.
 npm run cf-typegen
+npm run db:migrate:local
 npm run dev
 ```
 
-O Vite usa a porta 8080 por padrão e informa outra porta se ela estiver ocupada. A aplicação SSR roda no runtime local Workers, também durante desenvolvimento. Não é necessário login na Cloudflare para este fluxo.
+`dev` usa a porta 8080, ou outra livre informada no terminal. SSR e bindings rodam em workerd local. D1 não exige credenciais nem login no Wrangler para desenvolvimento. O estado SQLite local fica em `.wrangler/state/v3/d1`, ignorado pelo Git. A migração local não importa nem altera dados do Supabase.
 
-Para testar o artefato de produção, sem publicar:
+Para validar o artefato de produção localmente:
 
 ```sh
 npm run build
 npm run preview -- --host 127.0.0.1 --port 8787
+# Em outro terminal, ajuste a porta para aquela informada pelo preview:
+node scripts/check-local.mjs http://127.0.0.1:8787
+# Grava dois contatos sintéticos exclusivamente em localhost:
+node scripts/check-contact-d1.mjs http://127.0.0.1:8787
 ```
 
-Os resultados ficam em `dist/client` (assets) e `dist/server` (Worker e configuração gerada). `vite preview` utiliza workerd via plugin Cloudflare. Não há script de deploy nesta etapa.
+Antes de aplicar a migração em um D1 local vazio, `node scripts/check-contact-d1.mjs http://127.0.0.1:8787 --expect-unavailable` confirma o erro JSON 500 sem tabela. Não remova tabelas existentes para repetir esse teste. Os testes unitários também simulam rejeição do banco sem alterar dados.
 
-## Ambiente e segurança
+## Configuração e ambiente
 
-- `.env`, `.env.*`, `.dev.vars`, `.dev.vars.*` e arquivos `*.secrets*` são locais e ignorados pelo Git. Somente `.env.example` é versionado.
-- O `.env` anteriormente versionado foi retirado do índice, preservando o arquivo local. O histórico Git não foi reescrito, portanto versões anteriores continuam contendo seus valores.
-- A inspeção do `.env` encontrou identificadores, URLs e chaves **publishable** do Supabase. Não foi identificada chave privada ou administrativa nesse arquivo, nem necessidade obrigatória de rotação dessas chaves públicas. Elas não substituem políticas RLS adequadas.
-- Nunca inclua credenciais privadas em variáveis `VITE_*`: seus valores entram no JavaScript público durante o build. O exemplo contém somente valores ilustrativos.
-- Use `.env` **ou** `.dev.vars` para variáveis do runtime local. Se existir `.dev.vars`, o Wrangler ignora `.env` para essas variáveis. O Vite continua usando `.env` para as substituições públicas `VITE_*`.
-- O plugin pode gerar `dist/server/.dev.vars` para o preview. Esse arquivo contém configuração local, fica no diretório ignorado e não deve ser compartilhado nem versionado.
-- `cf-typegen` usa `.env.example` e `--strict-vars false`, gerando `worker-configuration.d.ts` sem depender de valores privados. Execute-o novamente ao alterar o Wrangler ou os nomes do exemplo.
+`wrangler.jsonc` preserva o entrypoint `src/server.ts`, a data de compatibilidade `2026-12-03`, `workers_dev: true` e `preview_urls: false`. O binding `DB` aponta para `ggt-empresarial-db` (`3836aa04-fd09-4cc3-9760-226cab276860`), com migrações em `drizzle/migrations/sqlite`. Sem `remote: true`, desenvolvimento e preview usam o banco local.
 
-| Variável                                             | Uso                                                                                                                         |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `VITE_SITE_URL`                                      | Domínio público no build para canonical, Open Graph e JSON-LD. Sem valor, os metadados dependentes do domínio são omitidos. |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | Configuração pública da integração Supabase existente.                                                                      |
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`           | Configuração do endpoint de contato e da autenticação existentes no servidor.                                               |
-| `SUPABASE_SERVICE_ROLE_KEY`                          | Somente operações administrativas existentes, se utilizadas; opcional e nunca pública.                                      |
-| `DATABASE_URL`                                       | Migrações PostgreSQL existentes com Drizzle; dispensável para renderizar as páginas públicas.                               |
-| `SUPABASE_PROJECT_ID`, `VITE_SUPABASE_PROJECT_ID`    | Identificadores legados do projeto Supabase.                                                                                |
+`npm run cf-typegen` regenera `worker-configuration.d.ts` usando `.env.example`, sem precisar ler segredos. Execute novamente após alterar bindings ou configuração. O módulo `src/lib/db.server.ts`, marcado com `@tanstack/react-start/server-only`, acessa `env.DB` dentro da requisição e utiliza `drizzle-orm/d1`. O endpoint importa esse módulo somente no handler do servidor. Nenhum cliente de banco compartilhado ou estado global de erros foi introduzido.
 
-## Decisões de infraestrutura
+A única variável ilustrativa é `VITE_SITE_URL`, o domínio público usado no build para canonical, Open Graph e JSON-LD. Somente valores públicos podem usar `VITE_`. D1 utiliza um binding, sem `DATABASE_URL` nem variáveis Supabase.
 
-- `@cloudflare/vite-plugin@1.72.0` substitui Nitro; `wrangler@4.171.0` é uma dependência de desenvolvimento. O plugin aceita o Vite 8.1.5 existente. React, TanStack, Drizzle e o driver PostgreSQL foram mantidos.
-- `wrangler.jsonc` aponta para `src/server.ts`, com data de compatibilidade `2026-12-03`. Nessa data, as APIs Node necessárias já são habilitadas por padrão; não há flags redundantes.
-- O entrypoint chama o handler TanStack com o `Request`. O objeto `env` do Workers não é repassado como segundo argumento, pois esse argumento é reservado às opções do TanStack.
-- O tratamento de erros não altera mais `console.error`, não registra listeners globais e não guarda o último erro entre requisições. O erro da requisição é registrado diretamente; as respostas de falha não revelam seus detalhes. APIs recebem JSON, páginas HTML preservam a página de erro existente, redirecionamentos são respeitados e HEAD não recebe corpo.
-- Nitro e suas dependências exclusivas deixam a árvore npm. `h3-v2` permanece como dependência interna do próprio TanStack; o código da aplicação não depende mais da identificação do corpo de erro do h3.
-- D1, Resend e Turnstile não foram configurados. Não há bindings remotos, funcionalidades pagas ou serviços novos nesta etapa. Drizzle permanece configurado para PostgreSQL.
+`.env`, `.env.*`, `.dev.vars` e equivalentes continuam ignorados; somente `.env.example` é versionado. Os arquivos locais preexistentes foram preservados, inclusive valores legados. Variáveis Supabase eventualmente presentes neles ou nos secrets do GitHub/Cloudflare não têm consumidores no código e podem ser removidas pelos responsáveis. Não compartilhe nem versione `dist/server/.dev.vars`, que pode ser gerado pelo plugin. Nenhuma credencial remota foi lida ou necessária para esta migração local.
 
-Referências: [TanStack Start no Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/tanstack-start/), [compatibilidade Node](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-compatibility-flag) e [variáveis locais](https://developers.cloudflare.com/workers/local-development/environment-variables/).
+## Schema e migrações
 
-## Arquivos desta etapa
+`drizzle/schema.ts` é a fonte do schema. `drizzle.config.ts` usa `dialect: "sqlite"` apenas para gerar SQL; não configura acesso remoto. `npm run db:generate` gera novas migrações. `npm run db:migrate:local` aplica somente com `--local`.
 
-- Segurança: `.gitignore`, `.env.example`; `.env` removido apenas do índice Git, mantendo o arquivo local.
-- Dependências e ferramentas: `package.json`, `package-lock.json`, `eslint.config.js`.
-- Workers: `vite.config.ts`, `wrangler.jsonc`, `tsconfig.json`, `worker-configuration.d.ts`.
-- Erros e entrypoint: `src/server.ts`, `src/start.ts`, `src/lib/error-capture.ts`, `src/lib/error-response.ts`.
-- API: `src/routes/api/public/contact.ts`, somente para métodos não suportados retornarem 405.
-- Validação: `src/test/setup.ts`, `src/test/worker-entry.test.ts`, `scripts/check-local.mjs`.
-- Documentação: `README.md`, `AGENTS.md`.
-- Somente formatação para resolver erros anteriores do ESLint: `src/components/content-cards.tsx`, `src/components/site.tsx`, `src/integrations/supabase/auth-middleware.ts`, `src/integrations/supabase/client.server.ts`, `src/integrations/supabase/client.ts`, `src/integrations/supabase/types.ts`, `src/lib/seo.ts`, `src/routes/quem-somos.tsx`, `src/routes/solucoes.tsx`.
+O banco Supabase original nunca foi utilizado e não contém dados a migrar. As migrações PostgreSQL antigas, incluindo journal e snapshot, foram removidas. O projeto inicia um novo histórico exclusivamente SQLite em `drizzle/migrations/sqlite`, para um D1 vazio. Não há retrocompatibilidade com PostgreSQL.
 
-As demais alterações que já estavam no workspace foram preservadas. Em particular, esta etapa não editou os arquivos Bun, o schema/migrações Drizzle, o conteúdo editorial ou os estilos do site.
+| Campo        | Armazenamento e requisitos                                                                                                                                |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`         | TEXT, chave primária obrigatória; UUID v4 gerado por `crypto.randomUUID()` no default de inserção do Drizzle. SQL direto precisa fornecer o UUID.         |
+| `nome`       | TEXT obrigatório; Zod aplica trim, mínimo 1 e máximo 100 caracteres.                                                                                      |
+| `email`      | TEXT obrigatório; Zod aplica trim, valida e-mail e máximo 255 caracteres.                                                                                 |
+| `empresa`    | TEXT opcional, NULL quando vazia/omitida; trim e máximo 150 caracteres.                                                                                   |
+| `interesse`  | TEXT obrigatório no banco; trim e máximo 100 caracteres na API. Omissão/vazio continuam aceitos pela validação existente e resultam em `Outros assuntos`. |
+| `mensagem`   | TEXT obrigatório; trim, mínimo 1 e máximo 2000 caracteres.                                                                                                |
+| `created_at` | TEXT obrigatório, timestamp UTC em ISO 8601 gerado pelo SQLite com sufixo Z.                                                                              |
 
-## Validação
+Os limites permanecem na validação Zod do endpoint, pois SQLite não aplica tamanho máximo a colunas TEXT. Não foram adicionados campos, autenticação, serviços de entrega, captcha ou funções administrativas.
 
-```sh
-npm run typecheck
-npm run lint
-npm test
-npm run build
-# Em outro terminal, após iniciar dev ou preview; ajuste a porta informada:
-node scripts/check-local.mjs http://127.0.0.1:8080
-# Para também conferir canonical, og:url e JSON-LD, informe o VITE_SITE_URL usado no build/dev:
-node scripts/check-local.mjs http://127.0.0.1:8080 https://www.example.com
+SQL completo de `drizzle/migrations/sqlite/0000_blushing_betty_ross.sql`:
+
+```sql
+CREATE TABLE `contact_submissions` (
+	`id` text PRIMARY KEY NOT NULL,
+	`nome` text NOT NULL,
+	`email` text NOT NULL,
+	`empresa` text,
+	`interesse` text NOT NULL,
+	`mensagem` text NOT NULL,
+	`created_at` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL
+);
+
 ```
 
-Resultado da execução desta etapa:
+## Endpoint de contato
 
-| Verificação                               | Resultado                                                                                                                                                                                |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm install` e instalação limpa `npm ci` | Aprovadas; lockfile npm atualizado.                                                                                                                                                      |
-| Tipos Workers e `npm run typecheck`       | Aprovados.                                                                                                                                                                               |
-| ESLint                                    | Sem erros; 7 avisos preexistentes de Fast Refresh. Erros anteriores de Prettier foram corrigidos apenas com formatação.                                                                  |
-| Vitest                                    | 5 testes aprovados: roteamento e regressões do entrypoint, incluindo erros simultâneos.                                                                                                  |
-| Build                                     | Aprovado com saída Worker e assets em `dist`.                                                                                                                                            |
-| Workers local: dev e preview              | Aprovados via HTTP em workerd.                                                                                                                                                           |
-| Páginas públicas e SSR                    | `/`, `/quem-somos`, `/solucoes`, `/perspectivas`, `/contato`: status 200, HTML com conteúdo, idioma e metadados. Rota desconhecida: 404.                                                 |
-| Assets                                    | 10 referências verificadas no dev e 14 no preview, incluindo CSS, módulos JavaScript, imagens e favicon.                                                                                 |
-| SEO                                       | Títulos, descrições e Open Graph nas cinco rotas; canonical, og:url e JSON-LD validados no dev com domínio ilustrativo. Serviços estruturados correspondem aos seis serviços editoriais. |
-| API de contato                            | Métodos não suportados: 405 com `Allow: POST`; JSON malformado e campos inválidos: 400 em JSON. Nenhuma mensagem foi gravada nos testes HTTP.                                            |
-| Navegação                                 | Rotas e links internos verificados por HTTP; navegação após hidratação, interação e inspeção visual não foram verificadas em navegador nesta sessão.                                     |
+`POST /api/public/contact` valida o corpo e grava no D1. Preserva os campos, trim, valores padrão, limite de 32 KiB (incluindo contagem de bytes do stream), métodos HTTP e limitador de cinco tentativas por IP a cada dez minutos. Erros de inserção, binding ou carregamento do módulo retornam JSON 500 com mensagem pública genérica; detalhes internos não são expostos. Os testes verificam 400, 405, 413, 429, 500 e sucesso 200.
 
-## Limitações e pendências
+`{ "ok": true }` confirma apenas persistência, sem entrega de e-mail. O design, o conteúdo e o formulário não foram alterados. A mensagem legada da interface ainda afirma envio/recebimento pela equipe: é uma pendência de conteúdo, preservada por solicitação desta etapa. Resend e Turnstile não foram implementados. O limitador em memória continua restrito ao isolate, sem proteção distribuída.
 
-O formulário existente faz POST em `/api/public/contact`, que grava no Supabase. A documentação anterior o descrevia como preparação no navegador; essa descrição não correspondia ao código presente no workspace. O formulário e seu conteúdo foram preservados. A resposta de sucesso desse endpoint confirma apenas uma gravação no banco, sem serviço de entrega de e-mail. A mensagem atual de sucesso na interface precisa ser reconciliada com essa distinção quando o fluxo de contato for revisado.
+## Dependências
 
-A persistência real do contato não foi validada: depende de `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, tabela `contact_submissions`, acesso ao backend e permissões RLS. As validações HTTP usaram apenas pedidos que não escrevem no banco. D1, Resend e Turnstile ficam fora desta etapa. O limitador em memória existente é local a cada isolate e não constitui proteção distribuída.
+- Removidas: `@supabase/supabase-js`, `postgres` e dependências transitivas exclusivas, incluindo todos os pacotes `@supabase/*` do lockfile.
+- `drizzle-orm@0.45.4` passou de desenvolvimento para produção, necessário ao Worker.
+- `drizzle-kit@0.31.11` continua em desenvolvimento. Nenhum pacote novo foi necessário para SQLite/D1.
+- Os quatro módulos sem consumidores em `src/integrations/supabase` foram removidos. A configuração Supabase e PostgreSQL saiu de `.env.example` e dos tipos gerados.
 
-`npm audit` reportou **18 vulnerabilidades: 11 moderadas, 6 altas e 1 crítica**. A crítica envolve `cross-spawn`; os grupos altos envolvem Vite, Zod e a cadeia de desenvolvimento Cloudflare/Miniflare/ws/Wrangler. Não foi executado `npm audit fix --force`: a resolução sugerida inclui alterações de versões principais e até downgrade do adaptador. Essa atualização de segurança permanece pendente e exige uma avaliação de compatibilidade própria.
+## Validação da etapa 02
 
-O npm também avisou sobre scripts de instalação ainda não aprovados e dependências obsoletas. Mesmo assim, a instalação limpa, os binários nativos necessários, o build e a execução workerd foram verificados. No ambiente desta sessão, a geração de tipos e os servidores locais precisaram de permissão para abrir portas; o Miniflare usou dados `Request.cf` ilustrativos quando a consulta de metadados de rede expirou.
+Validado com Node.js 22.14.0 e npm:
+
+| Verificação             | Resultado                                                                                                                                                                            |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Geração SQL             | Migração SQLite inicial gerada pelo Drizzle Kit.                                                                                                                                     |
+| Tipos Cloudflare        | `npm run cf-typegen` passou e gerou `DB: D1Database`.                                                                                                                                |
+| Migração                | Aplicada exclusivamente no D1 local, com `--local`.                                                                                                                                  |
+| Persistência no Workers | Dois POSTs válidos retornaram 200. Consulta local confirmou os dois registros, UUIDs v4 distintos, datas UTC, trim, empresa NULL e interesse padrão.                                 |
+| Banco indisponível      | Workers sem tabela retornou JSON 500 com a mensagem prevista. Teste unitário também cobre rejeição de inserção.                                                                      |
+| Dados inválidos         | Workers retornou 400; testes cobrem limites individuais e corpos malformados ou grandes.                                                                                             |
+| Formulário              | Testes React/jsdom validam o payload, retorno à tela de formulário após sucesso e tratamento de erro do banco/conexão, preservando os campos. Sem inspeção visual em navegador real. |
+| Testes                  | `npm test`: 35 testes em quatro arquivos passaram.                                                                                                                                   |
+| Tipagem                 | `npm run typecheck` passou.                                                                                                                                                          |
+| Lint                    | Zero erros, sete avisos preexistentes de React Fast Refresh.                                                                                                                         |
+| Dependências            | `npm audit`: zero vulnerabilidades.                                                                                                                                                  |
+| Build                   | `npm run build` passou; código D1/Drizzle ausente dos assets do cliente.                                                                                                             |
+| Preview Workers         | Plugin oficial, workerd, cinco páginas SSR 200, 14 assets válidos, rota desconhecida 404; API 405/400/413 validada. A porta usada foi 8788, pois 8787 estava ocupada.                |
+
+Após a revisão para banco vazio, type checking, lint, os 35 testes, auditoria, build e verificações HTTP no Workers foram repetidos. O SQL documentado para o dashboard, incluindo o registro em `d1_migrations`, também foi validado em SQLite vazio em memória. Não houve alteração do schema nem do endpoint nesta revisão.
+
+O ambiente restrito exigiu permissão para portas locais e consulta ao registro npm. O Miniflare usou `Request.cf` ilustrativo após timeout da consulta de metadados. Vite também emite avisos existentes sobre `vite-tsconfig-paths` e `__dirname` no Vitest; não impedem o build nem os testes.
+
+## Aplicação inicial em produção pelo dashboard Cloudflare
+
+Procedimento documentado, não executado. O banco de produção começará vazio. Aplique o schema antes do próximo deploy automático pelo GitHub; sem a tabela, contatos válidos retornarão 500. Não é necessário migrar dados do Supabase, autenticar o Wrangler localmente ou criar tokens de API.
+
+1. Entre no dashboard Cloudflare e selecione a conta que contém o banco.
+2. Abra **Storage & databases → D1 → ggt-empresarial-db → Console**. Confira o Database ID `3836aa04-fd09-4cc3-9760-226cab276860`.
+3. Confira se a tabela já existe com o comando abaixo. Para a inicialização esperada, a consulta deve retornar zero linhas. Se retornar uma tabela existente, compare o schema e o histórico antes de prosseguir; não apague nem recrie a tabela.
+
+```sql
+SELECT name FROM sqlite_schema
+WHERE type = 'table' AND name = 'contact_submissions';
+```
+
+4. Copie o SQL completo de `drizzle/migrations/sqlite/0000_blushing_betty_ross.sql` (também reproduzido acima) e execute no console. Ele cria somente a tabela de contatos. Não use BEGIN/COMMIT: D1 gerencia transações.
+5. Confirme o schema e o banco vazio, executando as consultas separadamente:
+
+```sql
+PRAGMA table_info(contact_submissions);
+```
+
+```sql
+SELECT COUNT(*) AS total FROM contact_submissions;
+```
+
+São esperadas sete colunas e `total = 0`. O UUID é gerado no default de inserção do Drizzle, não pelo SQL: inserções manuais precisam fornecer um UUID.
+
+6. Depois de confirmar o schema, registre a migração aplicada no histórico operacional do Wrangler, executando cada comando abaixo separadamente no console. Essa tabela de controle não acrescenta campos ao contato; sua estrutura corresponde à utilizada pelo Wrangler 4.171.0 instalado no projeto.
+
+```sql
+CREATE TABLE IF NOT EXISTS d1_migrations (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT UNIQUE,
+  applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+```
+
+```sql
+INSERT INTO d1_migrations (name)
+VALUES ('0000_blushing_betty_ross.sql');
+```
+
+```sql
+SELECT name, applied_at FROM d1_migrations ORDER BY id;
+```
+
+O nome deve corresponder exatamente ao arquivo da migração. Não registre o histórico antes de criar e conferir a tabela. O INSERT deve ocorrer uma única vez. Se a execução for interrompida, consulte o schema e o histórico antes de retomar. Executar apenas o CREATE TABLE de contatos não atualiza `d1_migrations`; sem esse registro, uma futura aplicação por Wrangler tentaria criar a tabela novamente.
+
+7. Verifique no dashboard do Worker o binding `DB` para esse banco. Após a aplicação e conferência, prossiga com o deploy habitual quando autorizado e faça um envio controlado pelo formulário. Confirme a gravação no console D1. Essa gravação não confirma entrega de e-mail.
+
+As migrações futuras devem continuar sendo geradas pelo Drizzle e aplicadas na ordem, registrando o nome de cada arquivo somente após sucesso. O histórico local e o remoto são independentes. Não foi adicionado workflow, migração no startup ou alteração do deploy automático.
+
+Referências: [Drizzle e D1](https://orm.drizzle.team/docs/get-started/d1-existing), [geração de migrações Drizzle](https://orm.drizzle.team/docs/drizzle-kit-generate), [migrações D1](https://developers.cloudflare.com/d1/reference/migrations/) e [SQL no console D1](https://developers.cloudflare.com/d1/sql-api/sql-statements/).
+
+## Limites desta entrega
+
+Não houve autenticação remota pelo Wrangler, migração de produção, deploy, commit, criação de serviço pago ou exclusão de dados remotos. O binding e `workers_dev: true` que já estavam modificados no workspace foram preservados. Como o Supabase nunca foi utilizado, não há dados a importar nem necessidade de manter seu histórico PostgreSQL. Os registros sintéticos permanecem apenas no D1 local; nenhum dado local preexistente foi excluído.

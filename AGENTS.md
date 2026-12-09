@@ -1,9 +1,9 @@
 - Use `src/components/site.tsx` for the shared public navigation and footer so all content pages remain consistent.
 - Keep public editorial data in `src/lib/ggt-content.ts` and define presentation styles in `src/styles.css` to avoid duplicated content and visual rules.
-- Contact preparation is browser-only and must never claim a message was sent until a delivery service is configured.
+- Contact persistence confirms database storage only and must never claim email delivery until a delivery service is configured.
 - Keep page metadata and linked JSON-LD generation in `src/lib/seo.ts`, with each public route supplying its own path, title, description and page type; derive service data from the editorial source to keep search information consistent with visible content.
 - Use npm and `package-lock.json` with Node.js 22.14 or newer. Preserve legacy Bun files without using them for new dependency changes.
 - Use the official Cloudflare Vite plugin for local Workers development and preview. Keep `wrangler.jsonc` as the source configuration and regenerate `worker-configuration.d.ts` with `npm run cf-typegen` after configuration changes.
 - Never commit local environment files, secrets, or generated `dist/server/.dev.vars`. Use `.env.example` only for illustrative configuration; only public values may use the `VITE_` prefix.
 - Keep error handling request-local: do not patch global logging or store a shared last error. Preserve JSON API errors and redirects.
-- Stage 01 retains the legacy Supabase contact endpoint and PostgreSQL/Drizzle setup. The current form posts to that endpoint despite the browser-only intent above; database persistence does not confirm email delivery. Do not migrate storage or implement Resend/Turnstile as part of infrastructure preparation, and do not create remote resources or deploy without a separate request.
+- Stage 02 persists contacts exclusively in Cloudflare D1 using Drizzle SQLite and the server-only DB binding. The unused Supabase/PostgreSQL integrations and migrations are removed; no data migration or PostgreSQL compatibility is required. Database persistence does not confirm email delivery. Do not implement Resend/Turnstile, create remote resources, apply remote migrations, or deploy without a separate request.
