@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -28,17 +29,21 @@ const solutionIcons: Record<string, LucideIcon> = {
 };
 
 export function SolutionCards() {
-  const [selected, setSelected] = useState<(typeof solutions)[number] | null>(null);
   return (
     <div className="solutions-grid">
       {solutions.map((item) => {
         const Icon = solutionIcons[item.icon];
         return (
-          <article className="solution-card" key={item.title}>
+          <Link
+            to="/solucoes/$slug"
+            params={{ slug: item.slug }}
+            className="solution-card"
+            key={item.slug}
+          >
             {Icon && <Icon className="solution-icon" />}
             <h3>{item.title}</h3>
             <p>{item.description}</p>
-          </article>
+          </Link>
         );
       })}
     </div>

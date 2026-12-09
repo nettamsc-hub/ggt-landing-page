@@ -3,9 +3,17 @@ import assert from "node:assert/strict";
 const base = process.argv[2] ?? "http://127.0.0.1:8080";
 const expectedSiteUrl = process.argv[3]?.replace(/\/+$/, "");
 const paths = ["/", "/quem-somos", "/solucoes", "/perspectivas", "/contato"];
+const solutionSlugs = [
+  "business-partner",
+  "comunicacao-e-marketing",
+  "governanca-e-gestao-de-projetos",
+  "inteligencia-estrategica-de-negocios",
+  "nr1",
+  "reestruturacao-empresarial",
+];
 const assets = new Set(["/favicon.svg"]);
 
-for (const path of paths) {
+for (const path of [...paths, ...solutionSlugs.map((slug) => `/solucoes/${slug}`)]) {
   const response = await fetch(new URL(path, base), { headers: { accept: "text/html" } });
   assert.equal(response.status, 200, path);
   assert.match(response.headers.get("content-type") ?? "", /text\/html/);
@@ -17,6 +25,24 @@ for (const path of paths) {
   assert.match(html, /property="og:title"/);
   for (const route of paths) assert.ok(html.includes(`href="${route}"`), `${path}: link ${route}`);
 
+  if (path === "/" || path === "/solucoes") {
+    for (const slug of solutionSlugs) {
+      assert.ok(html.includes(`href="/solucoes/${slug}"`), `${path}: solution ${slug}`);
+    }
+  }
+  if (path.startsWith("/solucoes/")) {
+    if (path === "/solucoes/business-partner") {
+      assert.ok(html.includes("Business Partner Estratégica"));
+      assert.ok(html.includes("Como posso contribuir com o seu negócio"));
+      assert.ok(html.includes("Gestão de Pessoas e Desenvolvimento Organizacional"));
+      assert.ok(html.includes("Estratégia com capacidade de execução."));
+      assert.ok(!html.includes("Minha recomendação para a apresentação visual"));
+    } else {
+      assert.ok(html.includes("Como apoiamos sua empresa"));
+    }
+    assert.ok(!html.includes('class="page-heading"'));
+    assert.equal((html.match(/class="site-header"/g) ?? []).length, 1);
+  }
   if (path === "/") assert.ok(html.includes("Sua indústria está em conformidade"));
   if (expectedSiteUrl) {
     assert.ok(html.includes(`rel="canonical" href="${expectedSiteUrl}${path}"`));
@@ -25,6 +51,11 @@ for (const path of paths) {
     assert.ok(jsonLd, `${path}: JSON-LD`);
     const graph = JSON.parse(jsonLd[1])["@graph"];
     assert.ok(graph.some((entity) => entity.url === `${expectedSiteUrl}${path}`));
+    if (path.startsWith("/solucoes/")) {
+      const services = graph.filter((entity) => entity["@type"] === "Service");
+      assert.equal(services.length, 1);
+      assert.equal(services[0].url, `${expectedSiteUrl}${path}`);
+    }
     if (path === "/solucoes") {
       assert.equal(graph.filter((entity) => entity["@type"] === "Service").length, 6);
     }
@@ -86,3 +117,9 @@ const notFound = await fetch(new URL("/pagina-inexistente", base), {
 });
 assert.equal(notFound.status, 404);
 console.log("PASS unknown route: 404");
+
+const unknownSolution = await fetch(new URL("/solucoes/solucao-inexistente", base), {
+  headers: { accept: "text/html" },
+});
+assert.equal(unknownSolution.status, 404);
+console.log("PASS unknown solution: 404");

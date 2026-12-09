@@ -2,11 +2,25 @@ import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
+import { solutions } from "@/lib/ggt-content";
+
 import { routeTree } from "@/routeTree.gen";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
 describe("App routing", () => {
+  it.each(solutions)(
+    "matches the detail page for $title outside the collection page",
+    (solution) => {
+      const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+      const matches = router.matchRoutes(`/solucoes/${solution.slug}`);
+
+      expect(matches.at(-1)?.routeId).toBe("/solucoes_/$slug");
+      expect(matches.at(-1)?.params).toEqual({ slug: solution.slug });
+      expect(matches.some((match) => match.routeId === "/solucoes")).toBe(false);
+    },
+  );
+
   it("matches a page for / instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 

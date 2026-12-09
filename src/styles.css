@@ -121,7 +121,8 @@
   margin-left: auto;
 }
 .desktop-nav a,
-.mobile-nav a {
+.mobile-nav a,
+.solutions-menu-trigger {
   font-size: 13px;
   color: inherit;
   text-decoration: none;
@@ -132,6 +133,37 @@
 .desktop-nav a:hover,
 .desktop-nav a[data-status="active"] {
   color: var(--primary);
+}
+.solutions-menu-trigger {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+}
+.solutions-menu-trigger:hover,
+.solutions-menu-trigger[data-state="open"] {
+  color: var(--primary);
+}
+.solutions-menu-trigger[data-state="open"] svg {
+  transform: rotate(180deg);
+}
+.solutions-menu {
+  width: min(340px, calc(100vw - 40px));
+  border-radius: 0;
+  padding: 8px;
+}
+.solutions-menu a {
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+}
+.solutions-menu-trigger:focus-visible,
+.solution-card:focus-visible,
+.solution-back:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
 }
 .header-tools {
   display: flex;
@@ -162,6 +194,8 @@
   display: grid;
   gap: 24px;
   border-top: 1px solid var(--border);
+  max-height: calc(100dvh - 78px);
+  overflow-y: auto;
 }
 .hero {
   height: 580px;
@@ -311,6 +345,9 @@
   padding: clamp(40px, 6vw, 72px) 0;
   border-top: 1px solid var(--border);
 }
+.nr1-section + .perspectives-section {
+  border-top: 1px solid var(--border);
+}
 .nr1-title {
   max-width: 960px;
   margin-bottom: 32px;
@@ -368,6 +405,8 @@
   gap: 27px;
 }
 .solution-card {
+  color: inherit;
+  text-decoration: none;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 0;
@@ -508,6 +547,110 @@
 }
 .page-body {
   padding: 65px 0 80px;
+}
+.solution-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--foreground);
+  font-size: 13px;
+  text-decoration: none;
+  margin-bottom: 36px;
+}
+.solution-title {
+  max-width: 900px;
+  margin-bottom: 36px;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+.solution-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 48px;
+}
+.solution-areas {
+  background: var(--secondary);
+  border-top: 3px solid var(--primary);
+  padding: 30px;
+}
+.solution-areas h2 {
+  font-size: 22px;
+  font-weight: 500;
+}
+.solution-areas ul {
+  margin: 20px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 16px;
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.business-partner-content {
+  display: grid;
+  gap: clamp(48px, 6vw, 80px);
+}
+.business-partner-content p,
+.business-partner-content li {
+  color: var(--muted-foreground);
+  font-size: 16px;
+  line-height: 1.85;
+}
+.business-partner-content p {
+  margin-top: 20px;
+}
+.business-partner-intro {
+  max-width: 940px;
+}
+.business-partner-content .business-partner-emphasis,
+.business-partner-content .business-partner-summary {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.business-partner-contributions {
+  margin-top: 32px;
+}
+.business-partner-contribution {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 40px);
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+}
+.business-partner-number {
+  font-size: 28px;
+  color: var(--muted-foreground);
+  line-height: 1.3;
+}
+.business-partner-contribution h3 {
+  font-size: clamp(21px, 2.5vw, 26px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.business-partner-contribution ul {
+  padding-left: 20px;
+  margin: 20px 0 0;
+}
+.business-partner-contribution li + li {
+  margin-top: 8px;
+}
+.business-partner-difference {
+  padding: clamp(24px, 4vw, 48px);
+  background: var(--secondary);
+  border-top: 3px solid var(--primary);
+}
+.business-partner-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 32px;
+  margin-top: 32px;
+}
+.business-partner-pillars h3 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 .company-layout {
   display: grid;
@@ -739,6 +882,7 @@
   .page-body {
     padding: 40px 0 55px;
   }
+  .solution-detail,
   .company-layout,
   .contact-layout {
     grid-template-columns: 1fr;

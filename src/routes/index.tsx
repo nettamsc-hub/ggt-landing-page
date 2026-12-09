@@ -134,6 +134,22 @@ function Index() {
             </div>
           </div>
         </section>
+        <section className="solutions-band">
+          <div className="site-container">
+            <div className="section-top">
+              <div>
+                <div className="section-kicker">NOSSAS SOLUÇÕES</div>
+                <h2 className="section-heading">Visão integrada. Impacto real.</h2>
+              </div>
+              <Button variant="editorial" className="text-action" asChild>
+                <Link to="/solucoes">
+                  Explore todas as soluções <ArrowRight />
+                </Link>
+              </Button>
+            </div>
+            <SolutionCards />
+          </div>
+        </section>
         <section className="nr1-section" aria-labelledby="nr1-title">
           <div className="site-container">
             <h2 className="section-heading nr1-title" id="nr1-title">
@@ -151,22 +167,6 @@ function Index() {
                 <p className="nr1-closing">{nr1Content.closing}</p>
               </div>
             </div>
-          </div>
-        </section>
-        <section className="solutions-band">
-          <div className="site-container">
-            <div className="section-top">
-              <div>
-                <div className="section-kicker">NOSSAS SOLUÇÕES</div>
-                <h2 className="section-heading">Visão integrada. Impacto real.</h2>
-              </div>
-              <Button variant="editorial" className="text-action" asChild>
-                <Link to="/solucoes">
-                  Explore todas as soluções <ArrowRight />
-                </Link>
-              </Button>
-            </div>
-            <SolutionCards />
           </div>
         </section>
         <section className="perspectives-section">

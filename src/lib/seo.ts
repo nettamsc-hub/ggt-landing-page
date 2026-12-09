@@ -4,22 +4,26 @@ const siteUrl = (import.meta.env["VITE_SITE_URL"] ?? "").replace(/\/+$/, "");
 const organizationName = "GGT Transformação Empresarial";
 
 type PageOptions = {
-  path: "/" | "/quem-somos" | "/solucoes" | "/perspectivas" | "/contato";
+  path: "/" | "/quem-somos" | "/solucoes" | "/perspectivas" | "/contato" | `/solucoes/${string}`;
   type?: "WebPage" | "AboutPage" | "CollectionPage" | "ContactPage";
   entities?: Record<string, unknown>[];
 };
 
 export function pageHead(title: string, description: string, options: PageOptions) {
-  if (options.path === "/solucoes") {
+  const services =
+    options.path === "/solucoes"
+      ? solutions
+      : solutions.filter((solution) => options.path === `/solucoes/${solution.slug}`);
+  if (services.length) {
     options = {
       ...options,
-      entities: solutions.map((solution, index) => ({
+      entities: services.map((solution) => ({
         "@type": "Service",
-        "@id": `${siteUrl}/solucoes#service-${index + 1}`,
+        "@id": `${siteUrl}/solucoes/${solution.slug}#service`,
         name: solution.title,
-        description: solution.description,
+        description: solution.overview,
         serviceType: solution.title,
-        url: `${siteUrl}/solucoes`,
+        url: `${siteUrl}/solucoes/${solution.slug}`,
         provider: { "@id": `${siteUrl}/#organization` },
       })),
     };
@@ -36,7 +40,22 @@ export function pageHead(title: string, description: string, options: PageOption
             "@id": `${url}#breadcrumbs`,
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Início", item: `${siteUrl}/` },
-              { "@type": "ListItem", position: 2, name: title, item: url },
+              ...(options.path.startsWith("/solucoes/")
+                ? [
+                    {
+                      "@type": "ListItem",
+                      position: 2,
+                      name: "Nossas soluções",
+                      item: `${siteUrl}/solucoes`,
+                    },
+                  ]
+                : []),
+              {
+                "@type": "ListItem",
+                position: options.path.startsWith("/solucoes/") ? 3 : 2,
+                name: title,
+                item: url,
+              },
             ],
           },
         ];

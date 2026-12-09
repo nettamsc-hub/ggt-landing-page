@@ -2,6 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown, Globe2, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { solutions } from "@/lib/ggt-content";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/components/ui/dropdown-menu";
 export { pageHead } from "@/lib/seo";
 
 export function Brand() {
@@ -24,9 +31,24 @@ export function SiteHeader() {
       <Link to="/quem-somos" onClick={() => setOpen(false)}>
         Quem somos
       </Link>
-      <Link to="/solucoes" onClick={() => setOpen(false)}>
-        Nossas soluções
-      </Link>
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger className="solutions-menu-trigger">
+          Nossas soluções <ChevronDown size={14} aria-hidden="true" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="solutions-menu" align="start" sideOffset={16}>
+          {solutions.map((solution) => (
+            <DropdownMenuItem key={solution.slug} asChild>
+              <Link
+                to="/solucoes/$slug"
+                params={{ slug: solution.slug }}
+                onClick={() => setOpen(false)}
+              >
+                {solution.title}
+              </Link>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
       <Link to="/perspectivas" onClick={() => setOpen(false)}>
         Perspectivas
       </Link>
