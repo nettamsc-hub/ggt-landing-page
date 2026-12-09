@@ -14,6 +14,7 @@ import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as PerspectivasRouteImport } from './routes/perspectivas'
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as SolucoesRouteImport } from './routes/solucoes'
+import { Route as SolucoesSlugRouteImport } from './routes/solucoes_.$slug'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const SolucoesRoute = SolucoesRouteImport.update({
   path: '/solucoes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SolucoesSlugRoute = SolucoesSlugRouteImport.update({
+  id: '/solucoes_/$slug',
+  path: '/solucoes/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
   id: '/api/public/contact',
   path: '/api/public/contact',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/perspectivas': typeof PerspectivasRoute
   '/quem-somos': typeof QuemSomosRoute
   '/solucoes': typeof SolucoesRoute
+  '/solucoes/$slug': typeof SolucoesSlugRoute
   '/api/public/contact': typeof ApiPublicContactRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/perspectivas': typeof PerspectivasRoute
   '/quem-somos': typeof QuemSomosRoute
   '/solucoes': typeof SolucoesRoute
+  '/solucoes/$slug': typeof SolucoesSlugRoute
   '/api/public/contact': typeof ApiPublicContactRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/perspectivas': typeof PerspectivasRoute
   '/quem-somos': typeof QuemSomosRoute
   '/solucoes': typeof SolucoesRoute
+  '/solucoes_/$slug': typeof SolucoesSlugRoute
   '/api/public/contact': typeof ApiPublicContactRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/perspectivas'
     | '/quem-somos'
     | '/solucoes'
+    | '/solucoes/$slug'
     | '/api/public/contact'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/perspectivas'
     | '/quem-somos'
     | '/solucoes'
+    | '/solucoes/$slug'
     | '/api/public/contact'
   id:
     | '__root__'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/perspectivas'
     | '/quem-somos'
     | '/solucoes'
+    | '/solucoes_/$slug'
     | '/api/public/contact'
   fileRoutesById: FileRoutesById
 }
@@ -105,6 +117,7 @@ export interface RootRouteChildren {
   PerspectivasRoute: typeof PerspectivasRoute
   QuemSomosRoute: typeof QuemSomosRoute
   SolucoesRoute: typeof SolucoesRoute
+  SolucoesSlugRoute: typeof SolucoesSlugRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
 }
 
@@ -145,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolucoesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/solucoes_/$slug': {
+      id: '/solucoes_/$slug'
+      path: '/solucoes/$slug'
+      fullPath: '/solucoes/$slug'
+      preLoaderRoute: typeof SolucoesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/contact': {
       id: '/api/public/contact'
       path: '/api/public/contact'
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   PerspectivasRoute: PerspectivasRoute,
   QuemSomosRoute: QuemSomosRoute,
   SolucoesRoute: SolucoesRoute,
+  SolucoesSlugRoute: SolucoesSlugRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
 }
 export const routeTree = rootRouteImport
