@@ -5,6 +5,7 @@ import { ArrowRight, ArrowDown, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteHeader, SiteFooter, ContactBand, pageHead } from "@/components/site";
 import { SolutionCards, PerspectiveCards } from "@/components/content-cards";
+import { BusinessPartnerOverview } from "@/components/business-partner-overview";
 import { nr1Content } from "@/lib/ggt-content";
 import architecture from "@/assets/ggt-architecture.jpg";
 import innovation from "@/assets/ggt-innovation.jpg";
@@ -150,6 +151,7 @@ function Index() {
             <SolutionCards />
           </div>
         </section>
+        <BusinessPartnerOverview />
         <section className="nr1-section" aria-labelledby="nr1-title">
           <div className="site-container">
             <h2 className="section-heading nr1-title" id="nr1-title">

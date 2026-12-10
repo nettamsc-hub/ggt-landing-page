@@ -136,7 +136,7 @@ export const businessPartnerContent = {
       summary:
         "Conectar a estratégia de pessoas às necessidades reais do negócio, fortalecendo lideranças, desenvolvendo talentos e criando estruturas organizacionais capazes de sustentar o crescimento.",
       paragraphs: [
-        "Atuação estratégica e hands-on em Gestão de Pessoas, abrangendo os diferentes subsistemas de RH e sua integração aos objetivos corporativos.",
+        "Atuação estratégica e hands-on em Gestão de Pessoas - RH, abrangendo os diferentes subsistemas de RH e sua integração aos objetivos corporativos.",
       ],
       items: [
         "Planejamento estratégico da força de trabalho.",
@@ -303,3 +303,103 @@ export const perspectives = [
     text: "Mudanças ganham força quando as pessoas entendem seu papel e participam da construção do futuro. Lideranças que escutam, comunicam com clareza e desenvolvem autonomia criam as condições para uma transformação duradoura.",
   },
 ];
+
+export const businessPartnerOverview = {
+  title: "Business Partner Estratégico Empresarial",
+  tagline: businessPartnerContent.tagline,
+  description:
+    "Uma parceria de confiança para conectar estratégia, pessoas, processos e performance, impulsionando o crescimento sustentável do seu negócio.",
+  diagramTitle: "Business Partner Estratégico",
+  diagramDescription: "Conectando possibilidades, construindo resultados",
+  diagramCenterTitle: ["Business", "Partner", "Estratégico"],
+  diagramCenterText: ["Conectando", "possibilidades,", "construindo", "resultados"],
+  dimensions: [
+    { title: "Estratégia", lines: ["Alinhamento", "com os objetivos", "do negócio"] },
+    { title: "Gestão", lines: ["Evolução da", "gestão e da", "performance"] },
+    { title: "Pessoas", lines: ["Desenvolvimento,", "engajamento e", "performance"] },
+    { title: "Processos", lines: ["Eficiência e", "inovação"] },
+    { title: "Dados", lines: ["Informação para", "decisões assertivas"] },
+    { title: "Riscos", lines: ["Antecipação e", "gestão de riscos"] },
+    { title: "Resultados", lines: ["Performance", "sustentável"] },
+  ],
+  areas: [
+    { title: "Gestão de Pessoas - RH", lines: ["Gestão de", "Pessoas - RH"] },
+    { title: "Finanças", lines: ["Finanças"] },
+    { title: "Comercial", lines: ["Comercial"] },
+    { title: "Operações", lines: ["Operações"] },
+    { title: "Tecnologia", lines: ["Tecnologia"] },
+    { title: "Marketing", lines: ["Marketing"] },
+    { title: "Estratégia", lines: ["Estratégia"] },
+    { title: "Comunicação", lines: ["Comunicação"] },
+  ],
+  stagesTitle: "Etapas de Atuação",
+  stagesDescription: "Um ciclo contínuo de parceria e evolução.",
+  stages: [
+    {
+      title: "Compreensão do Negócio",
+      text: "Entender o contexto, os desafios e as prioridades da empresa.",
+    },
+    {
+      title: "Diagnóstico e Análise",
+      text: "Avaliar cenários, identificar gaps e oportunidades em todas as dimensões da gestão.",
+    },
+    {
+      title: "Planejamento Estratégico",
+      text: "Definir planos de ação alinhados aos objetivos do negócio.",
+    },
+    { title: "Implementação", text: "Conduzir as iniciativas com as áreas envolvidas." },
+    {
+      title: "Acompanhamento e Mensuração",
+      text: "Monitorar resultados e ajustar rotas, quando necessário.",
+    },
+    {
+      title: "Evolução Contínua",
+      text: "Buscar melhorias constantes para gerar ainda mais valor ao negócio.",
+    },
+  ],
+  methodologyTitle: "Nossa Metodologia",
+  methodologyDescription:
+    "Uma abordagem estruturada, prática e orientada a resultados baseada em análise de dados para tomada de decisões.",
+  methodology: [
+    "Diagnóstico - Compreender o negócio e intepretar cenários",
+    "Análise e Planejamento Estratégico",
+    "Implementação das Soluções",
+    "Acompanhamento e Evolução",
+  ],
+  outcomes: [
+    {
+      title: "Entregáveis",
+      description: "Resultados tangíveis para a sua empresa.",
+      items: [
+        "Diagnósticos e análises estratégicas",
+        "Planos de ação e projetos prioritários",
+        "Relatórios gerenciais e dashboards",
+        "Recomendações para melhoria da gestão",
+        "Desenvolvimento de lideranças e equipes",
+      ],
+    },
+    {
+      title: "Indicadores de Sucesso",
+      description: "Performance que pode ser medida.",
+      items: [
+        "Agilidade na tomada de decisão",
+        "Melhoria na performance das equipes",
+        "Redução de riscos e retrabalho",
+        "Aumento da produtividade",
+        "Crescimento sustentável do negócio",
+      ],
+    },
+    {
+      title: "Modelo de Acompanhamento",
+      description: "Parceria contínua, com escuta ativa e visão de longo prazo.",
+      items: [
+        "Reuniões periódicas de alinhamento estratégico",
+        "Monitoramento de indicadores e resultados",
+        "Feedbacks estruturados com a liderança",
+        "Revisão de prioridades e plano de ação",
+        "Relatório de evolução e próximos passos",
+      ],
+    },
+  ],
+  pillars: ["Estratégia", "Gestão", "Pessoas", "Performance", "Crescimento sustentável"],
+};
