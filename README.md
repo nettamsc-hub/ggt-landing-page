@@ -2,6 +2,10 @@
 
 Site institucional em React, TanStack Start, TypeScript e Tailwind CSS, executado no Cloudflare Workers com o plugin oficial do Vite. A etapa 02 substitui a persistência de contatos Supabase por Cloudflare D1 e Drizzle ORM. Nenhum recurso remoto foi criado, migrado ou excluído nesta etapa.
 
+## Gerente de Projetos
+
+- [nettamsc-hub](https://github.com/nettamsc-hub)
+
 ## Desenvolvimento local
 
 Use Node.js 22.14 ou superior e npm. `package-lock.json` é o lockfile oficial; os arquivos Bun legados estão preservados.
@@ -167,6 +171,3 @@ Referências: [Drizzle e D1](https://orm.drizzle.team/docs/get-started/d1-existi
 
 Não houve autenticação remota pelo Wrangler, migração de produção, deploy, commit, criação de serviço pago ou exclusão de dados remotos. O binding e `workers_dev: true` que já estavam modificados no workspace foram preservados. Como o Supabase nunca foi utilizado, não há dados a importar nem necessidade de manter seu histórico PostgreSQL. Os registros sintéticos permanecem apenas no D1 local; nenhum dado local preexistente foi excluído.
 
-## Gerente de Projetos
-
-- [nettamsc-hub](https://github.com/nettamsc-hub)
