@@ -166,3 +166,7 @@ Referências: [Drizzle e D1](https://orm.drizzle.team/docs/get-started/d1-existi
 ## Limites desta entrega
 
 Não houve autenticação remota pelo Wrangler, migração de produção, deploy, commit, criação de serviço pago ou exclusão de dados remotos. O binding e `workers_dev: true` que já estavam modificados no workspace foram preservados. Como o Supabase nunca foi utilizado, não há dados a importar nem necessidade de manter seu histórico PostgreSQL. Os registros sintéticos permanecem apenas no D1 local; nenhum dado local preexistente foi excluído.
+
+## Gerente de Projetos
+
+- [nettamsc-hub](https://github.com/nettamsc-hub)
