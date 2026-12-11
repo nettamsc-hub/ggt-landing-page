@@ -2,9 +2,19 @@
 
 Site institucional em React, TanStack Start, TypeScript e Tailwind CSS, executado no Cloudflare Workers com o plugin oficial do Vite. A etapa 02 substitui a persistência de contatos Supabase por Cloudflare D1 e Drizzle ORM. Nenhum recurso remoto foi criado, migrado ou excluído nesta etapa.
 
-## Gerente de Projetos
+## Project Management & Coordination
 
-- [nettamsc-hub](https://github.com/nettamsc-hub)
+**Project Manager:** [nettamsc-hub](https://github.com/nettamsc-hub)
+
+Responsável pela gestão e acompanhamento do projeto, contribuindo para a organização, planejamento e coordenação das atividades.
+
+**Atuação em gestão de projetos:**
+- Planejamento e organização das atividades do projeto.
+- Acompanhamento do desenvolvimento e das entregas.
+- Organização e acompanhamento de tarefas.
+- Alinhamento de objetivos e requisitos do projeto.
+- Monitoramento do andamento das atividades.
+- Apoio à coordenação e integração das etapas de desenvolvimento.
 
 ## Desenvolvimento local
 
